@@ -1,5 +1,11 @@
 .before-header-panel-outlet {
   display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  + .panel {
+    margin-left: 0;
+  }
 }
 
 @if $links_position == "right" {
@@ -13,25 +19,35 @@
 }
 
 .custom-header-links {
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
-  margin-left: auto;
+  justify-content: center;
+  gap: 48px;
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
 
   @if $links_position == "left" {
-    margin-left: 1em;
-
     &--hide-links {
       display: none;
     }
   }
 
   .headerLink {
+    flex: 0 0 auto;
     list-style: none;
 
     a {
-      padding: 0.35em 0.6em;
-      color: var(--header_primary);
-      font-size: var(--font-up-1);
+      padding: 0.35em 0;
+      color: #000;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    a:hover,
+    &.headerLink--active a {
+      color: #ff6a13;
     }
   }
 
@@ -45,6 +61,264 @@
 .desktop-view .headerLink--vmo,
 .mobile-view .headerLink--vdo {
   display: none;
+}
+
+.d-header-icons > .header-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.d-header .search-dropdown,
+.d-header .header-sidebar-toggle,
+.d-header .header-buttons {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  color: #000;
+}
+
+.d-header .header-sidebar-toggle,
+.d-header .header-buttons {
+  margin-left: 0.85em;
+}
+
+.d-header .search-dropdown .btn,
+.d-header .header-sidebar-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0.5em;
+  line-height: 1;
+  color: #000;
+  background: transparent;
+}
+
+.d-header .search-dropdown .d-icon,
+.d-header .header-sidebar-toggle button .d-icon,
+.d-header .search-dropdown .d-icon path,
+.d-header .header-sidebar-toggle button .d-icon path {
+  width: 20px;
+  height: 20px;
+  color: #000;
+  fill: #000;
+  opacity: 1;
+}
+
+.d-header .login-button.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #000;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+
+  .d-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    color: #000;
+    fill: #000;
+  }
+
+  .d-icon path {
+    fill: #000;
+  }
+
+  .d-button-label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: transparent;
+    border: 0;
+    color: #000;
+  }
+}
+
+@mixin header-mobile-layout {
+  header.d-header {
+    height: auto;
+  }
+
+  header.d-header > .wrap,
+  header.d-header > .wrap > .contents {
+    height: auto;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  header.d-header > .wrap > .contents {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 45px 45px;
+    grid-template-areas:
+      "logo actions"
+      "nav nav";
+    align-items: center;
+    column-gap: 1em;
+    height: 90px;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+
+  header.d-header .title,
+  header.d-header .panel {
+    display: flex;
+    align-items: center;
+    height: 45px;
+  }
+
+  header.d-header .title {
+    grid-area: logo;
+    justify-self: start;
+    min-width: min-content;
+    max-width: 100%;
+  }
+
+  header.d-header .title a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  header.d-header .title img {
+    width: auto;
+    max-width: 100%;
+  }
+
+  header.d-header .panel,
+  header.d-header > .wrap > .contents > .header-sidebar-toggle {
+    grid-area: actions;
+  }
+
+  header.d-header .panel {
+    margin-left: 0;
+  }
+
+  header.d-header .header-buttons {
+    margin-top: 0;
+  }
+
+  header.d-header .search-dropdown,
+  header.d-header .header-sidebar-toggle,
+  header.d-header .header-buttons {
+    height: 16px;
+  }
+
+  header.d-header .search-dropdown .btn,
+  header.d-header .header-sidebar-toggle button {
+    width: 16px;
+    height: 16px;
+  }
+
+  header.d-header .search-dropdown .d-icon,
+  header.d-header .header-sidebar-toggle button .d-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    color: #000;
+    fill: #000;
+  }
+  .d-header .d-header-icons .d-icon{
+    color: #000;
+  }
+  header.d-header .header-sidebar-toggle,
+  header.d-header .header-buttons {
+    margin-left: 0.4em;
+  }
+
+  header.d-header .login-button.btn-primary {
+    gap: 4px;
+    height: 16px;
+    font-size: 12px;
+    line-height: 16px;
+
+    .d-icon {
+      width: 16px;
+      height: 16px;
+      flex-basis: 16px;
+    }
+
+    .d-button-label {
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+
+  header.d-header .before-header-panel-outlet {
+    grid-area: nav;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 45px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  header.d-header .custom-header-links {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.15em;
+    width: 100%;
+    max-width: 100%;
+    height: 45px;
+    margin: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .headerLink {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      height: 45px;
+
+      a {
+        display: flex;
+        align-items: center;
+        height: 45px;
+        white-space: nowrap;
+        font-size: 12px;
+        line-height: 1;
+        padding: 0 0.35em;
+      }
+    }
+  }
+}
+
+.mobile-view {
+  @include header-mobile-layout;
+}
+
+@media (max-width: 1100px) {
+  @include header-mobile-layout;
 }
 
 // for compatibility with the discourse-header-search component
@@ -64,4 +338,42 @@
   .search-menu {
     width: 100% !important; // overrides very specific selector
   }
+}
+
+html,
+body,
+.background-container {
+  background: #ffffff;
+  background-color: #ffffff;
+}
+
+#main-outlet {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.d-header-icons {
+  align-items: center;
+}
+
+@media screen and (min-width: 875px) {
+  header.d-header .icons .icon {
+    margin-left: 0.85em;
+  }
+}
+
+header.d-header .d-header-icons .icon {
+  padding: 0.5em;
+  margin-top: 0;
+  margin-left:0;
+}
+header.d-header #toggle-current-user{
+  margin-top: -5px;
+}
+.d-header .header-buttons .auth-buttons{
+  margin-left:1em;
+}
+header.d-header .panel {
+  padding: 0;
 }

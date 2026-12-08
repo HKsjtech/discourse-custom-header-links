@@ -343,14 +343,14 @@
 html,
 body,
 .background-container {
-  background: #ffffff;
+  background: #ffffff !important;
   background-color: #ffffff;
 }
 
 #main-outlet {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
 
 .d-header-icons {

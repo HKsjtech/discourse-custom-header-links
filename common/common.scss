@@ -70,6 +70,7 @@
 
 .d-header .search-dropdown,
 .d-header .header-sidebar-toggle,
+.d-header .hamburger-dropdown,
 .d-header .header-buttons {
   display: inline-flex;
   align-items: center;
@@ -83,10 +84,12 @@
 }
 
 .d-header .search-dropdown .btn,
-.d-header .header-sidebar-toggle button {
+.d-header .header-sidebar-toggle button,
+.d-header .hamburger-dropdown .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: content-box;
   width: 20px;
   height: 20px;
   min-width: 0;
@@ -99,10 +102,14 @@
 
 .d-header .search-dropdown .d-icon,
 .d-header .header-sidebar-toggle button .d-icon,
+.d-header .hamburger-dropdown .d-icon,
 .d-header .search-dropdown .d-icon path,
-.d-header .header-sidebar-toggle button .d-icon path {
+.d-header .header-sidebar-toggle button .d-icon path,
+.d-header .hamburger-dropdown .d-icon path {
   width: 20px;
   height: 20px;
+  font-size: 20px;
+  line-height: 1;
   color: #000;
   fill: #000;
   opacity: 1;
@@ -217,21 +224,29 @@
 
   header.d-header .search-dropdown,
   header.d-header .header-sidebar-toggle,
+  header.d-header .hamburger-dropdown,
   header.d-header .header-buttons {
     height: 16px;
   }
 
   header.d-header .search-dropdown .btn,
-  header.d-header .header-sidebar-toggle button {
+  header.d-header .header-sidebar-toggle button,
+  header.d-header .hamburger-dropdown .btn {
     width: 16px;
     height: 16px;
+    line-height: 1;
   }
 
   header.d-header .search-dropdown .d-icon,
-  header.d-header .header-sidebar-toggle button .d-icon {
+  header.d-header .header-sidebar-toggle button .d-icon,
+  header.d-header .hamburger-dropdown .d-icon,
+  header.d-header .search-dropdown .d-icon path,
+  header.d-header .header-sidebar-toggle button .d-icon path,
+  header.d-header .hamburger-dropdown .d-icon path {
     width: 16px;
     height: 16px;
     font-size: 16px;
+    line-height: 1;
     color: #000;
     fill: #000;
   }
@@ -351,6 +366,7 @@ body,
   background: transparent !important;
   box-shadow: none !important;
   border-radius: 0 !important;
+  padding:0 !important;
 }
 
 .d-header-icons {

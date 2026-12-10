@@ -378,7 +378,15 @@ body,
     margin-left: 0.85em;
   }
 }
-
+@media screen and (max-width: 720px){
+  .d-header-icons .icon img.avatar {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .d-header-icons .badge-notification{
+    top: 3px !important;
+  }
+}
 header.d-header .d-header-icons .icon {
   padding: 0.5em;
   margin-top: 0;

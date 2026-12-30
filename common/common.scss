@@ -63,19 +63,7 @@
   display: none;
 }
 
-.d-header-icons > .header-sidebar-toggle {
-  display: inline-flex;
-  align-items: center;
-}
-
-.d-header .contents > .header-sidebar-toggle.custom-header-sidebar-placed {
-  position: absolute;
-  z-index: 3;
-  margin-left: 0;
-}
-
 .d-header .search-dropdown,
-.d-header .header-sidebar-toggle,
 .d-header .hamburger-dropdown,
 .d-header .header-buttons {
   display: inline-flex;
@@ -84,13 +72,11 @@
   color: #000;
 }
 
-.d-header .header-sidebar-toggle,
 .d-header .header-buttons {
   margin-left: 0.85em;
 }
 
 .d-header .search-dropdown .btn,
-.d-header .header-sidebar-toggle button,
 .d-header .hamburger-dropdown .btn {
   display: inline-flex;
   align-items: center;
@@ -107,10 +93,8 @@
 }
 
 .d-header .search-dropdown .d-icon,
-.d-header .header-sidebar-toggle button .d-icon,
 .d-header .hamburger-dropdown .d-icon,
 .d-header .search-dropdown .d-icon path,
-.d-header .header-sidebar-toggle button .d-icon path,
 .d-header .hamburger-dropdown .d-icon path {
   width: 20px;
   height: 20px;
@@ -177,11 +161,11 @@
 
   header.d-header > .wrap > .contents {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: 45px 45px;
     grid-template-areas:
-      "logo actions"
-      "nav nav";
+      "sidebar logo actions"
+      "nav nav nav";
     align-items: center;
     column-gap: 1em;
     height: 90px;
@@ -215,9 +199,13 @@
     max-width: 100%;
   }
 
-  header.d-header .panel,
-  header.d-header > .wrap > .contents > .header-sidebar-toggle {
+  header.d-header .panel {
     grid-area: actions;
+  }
+
+  header.d-header > .wrap > .contents > .header-sidebar-toggle {
+    grid-area: sidebar;
+    justify-self: start;
   }
 
   header.d-header .panel {
@@ -229,14 +217,12 @@
   }
 
   header.d-header .search-dropdown,
-  header.d-header .header-sidebar-toggle,
   header.d-header .hamburger-dropdown,
   header.d-header .header-buttons {
     height: 16px;
   }
 
   header.d-header .search-dropdown .btn,
-  header.d-header .header-sidebar-toggle button,
   header.d-header .hamburger-dropdown .btn {
     width: 16px;
     height: 16px;
@@ -244,10 +230,8 @@
   }
 
   header.d-header .search-dropdown .d-icon,
-  header.d-header .header-sidebar-toggle button .d-icon,
   header.d-header .hamburger-dropdown .d-icon,
   header.d-header .search-dropdown .d-icon path,
-  header.d-header .header-sidebar-toggle button .d-icon path,
   header.d-header .hamburger-dropdown .d-icon path {
     width: 16px;
     height: 16px;
@@ -259,7 +243,6 @@
   .d-header .d-header-icons .d-icon{
     color: #000;
   }
-  header.d-header .header-sidebar-toggle,
   header.d-header .header-buttons {
     margin-left: 0.4em;
   }

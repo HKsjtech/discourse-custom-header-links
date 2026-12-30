@@ -68,6 +68,12 @@
   align-items: center;
 }
 
+.d-header .contents > .header-sidebar-toggle.custom-header-sidebar-placed {
+  position: absolute;
+  z-index: 3;
+  margin-left: 0;
+}
+
 .d-header .search-dropdown,
 .d-header .header-sidebar-toggle,
 .d-header .hamburger-dropdown,
